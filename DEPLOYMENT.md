@@ -1,5 +1,7 @@
 # Deployment
 
+For the full hosted stack see [Cloud setup](CLOUD.md).
+
 ## Public demo on GitHub Pages
 
 Only the files in [docs](docs/) are served by Pages. The demo reads a snapshot generated from the same [comparison rules](backend/app/analysis.py) and [fictional corpus](backend/app/corpus.py) as the local app. It has no API calls, accounts, file uploads or live model inference.

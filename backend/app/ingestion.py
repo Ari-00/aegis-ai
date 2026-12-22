@@ -2,6 +2,7 @@ from pathlib import Path
 import fitz, io, os, zipfile, hashlib, re, uuid
 from docx import Document
 from .retrieval import index
+from . import cloud
 
 
 def ocr_data():
@@ -41,6 +42,8 @@ def chunks(data, name, title, doc):
     scanned = set()
     if ext == "pdf" and data.startswith(b"%PDF"):
         with fitz.open(stream=data, filetype="pdf") as pdf:
+            if cloud.enabled() and len(pdf) > 25:
+                raise ValueError("Cloud PDF page limit")
             if len(pdf) > 150:
                 raise ValueError()
             for page in pdf:
@@ -78,7 +81,7 @@ def chunks(data, name, title, doc):
         for line in s.splitlines():
             line = line.strip()
             for j in range(0, len(line), 750):
-                if len(rows) >= 500:
+                if len(rows) >= (160 if cloud.enabled() else 500):
                     raise ValueError()
                 rows.append(
                     dict(

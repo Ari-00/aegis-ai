@@ -8,6 +8,7 @@ from .generation import generate, BATCH
 from .analysis import topic
 from .intervals import compare_intervals, POLICY
 from .corpus import topics
+from . import cloud
 from pathlib import Path
 
 ROOT = Path(os.getenv("MODEL_DIR", "models"))
@@ -51,6 +52,8 @@ def dense():
 
 
 def embed(texts):
+    if cloud.enabled():
+        return cloud.embed(texts)
     if not dense():
         from sklearn.feature_extraction.text import HashingVectorizer
 
@@ -80,7 +83,7 @@ def public(r):
 
 
 def query_vector(q):
-    return embed(["Represent this sentence for searching relevant passages: " + q if dense() else q])[0]
+    return embed(["Represent this sentence for searching relevant passages: " + q if dense() or cloud.enabled() else q])[0]
 
 
 def retrieve(rows, q, mode, k, query_embedding=None):
@@ -116,7 +119,7 @@ def retrieve(rows, q, mode, k, query_embedding=None):
                 )
     ids = order(scores)[: max(10, k)]
     if mode in ["Reranked", "Corrective", "Agentic"]:
-        if (ROOT / "rerank/model_quantized.onnx").exists():
+        if not cloud.enabled() and (ROOT / "rerank/model_quantized.onnx").exists():
             cross = predict("rerank", [(q, docs[i]) for i in ids]).ravel()
         else:
             cross = np.array([len(set(terms(q)) & set(terms(docs[i]))) for i in ids])
@@ -365,7 +368,7 @@ def ask(rows, q, mode="Reranked", k=4, model="Extractive", context="", edges=Non
             s["hits"],
             model,
         )
-        s["steps"] += ["Draft local answer", "Check source references"]
+        s["steps"] += ["Draft with Cloudflare" if cloud.enabled() else "Draft local answer", "Check source references"]
     generated = time.perf_counter()
     allow_cache = not notice
     fallback = notice

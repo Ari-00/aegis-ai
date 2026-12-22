@@ -198,7 +198,7 @@ function Dashboard() {
     queryKey: ["state"],
     queryFn: async () => {
       let d = await api("state");
-      if (!d && !localStorage.getItem("visited")) {
+      if (!d && process.env.NEXT_PUBLIC_CLOUD !== "1" && !localStorage.getItem("visited")) {
         localStorage.setItem("visited", "1");
         try {
           await api("auth/demo", {});
@@ -224,7 +224,10 @@ function Dashboard() {
   useEffect(() => {
     if (s && !initialized.current) {
       initialized.current = true;
-      if(s.models?.includes("Ollama")){
+      if(s.models?.includes("Cloudflare")){
+        setModel("Cloudflare");
+        setMode("Agentic");
+      } else if(s.models?.includes("Ollama")){
         setModel("Ollama");
         setMode("Agentic");
       }
@@ -347,7 +350,7 @@ function Dashboard() {
               {error ? (
                 <button onClick={() => refetch()}>Retry connection</button>
               ) : (
-                "Preparing local workspace…"
+                "Opening workspace… The cloud server may take a minute to wake up."
               )}
             </p>
           ) : (
@@ -356,6 +359,7 @@ function Dashboard() {
                 task("Opening workspace", () => api("auth/" + login, d)),
               )}
             >
+              {process.env.NEXT_PUBLIC_CLOUD === "1" && <p>Use fictional files only. Supabase stores documents. Cloudflare processes passages and questions for search and AI answers.</p>}
               <h2>{login === "login" ? "Sign in" : login==="recover"?"Reset password":"Create account"}</h2>
               {login === "register" && (
                 <input {...register("name")} placeholder="Full name" required />
@@ -568,7 +572,7 @@ function Dashboard() {
       u.demo ? "Includes synthetic documents" : "Indexed in this workspace",
       2,
     ],
-    ["Indexed Chunks", total, "Hybrid BM25", s.encoder + " · Local vectors", 1],
+    ["Indexed Chunks", total, "Hybrid BM25", s.encoder + " · Vectors", 1],
     [
       "Potential Findings",
       shown.length,
@@ -593,9 +597,13 @@ function Dashboard() {
     .sort((a, b) => (sort === "Name" ? a.title.localeCompare(b.title) : 0));
   async function upload(files: FileList | null) {
     if (!files?.length) return;
-    await task("Adding files to the local queue", async () => {
+    await task("Adding files to the queue", async () => {
       let errors = [];
       for (let f of Array.from(files)) {
+        if (s.runtime?.cloud && f.size > 4194304) {
+          errors.push(f.name + " · Cloud files must be 4 MB or smaller.");
+          continue;
+        }
         let data = new FormData();
         data.append("kind", kind);
         data.append("file", f);
@@ -676,7 +684,7 @@ function Dashboard() {
         <div className="tools">
           <button onClick={() => nav(1)}>
             <i />
-            {model} · Local
+            {model} · {s.runtime?.cloud ? "Cloud" : "Local"}
           </button>
           <button aria-pressed={dark} aria-label="Theme" onClick={() => theme(!dark)}>
             {dark ? <Sun /> : <Moon />}
@@ -754,8 +762,8 @@ function Dashboard() {
             </div>
           </div>
           {jobs.length>0 && (activeJobs.length>0||[2,6].includes(page)) && (
-            <section className="glass jobList" aria-label="Local processing">
-              <div className="row"><h2>Local processing</h2><small>{activeJobs.length ? activeJobs.length+" active" : "Recent activity"}</small></div>
+            <section className="glass jobList" aria-label="Document processing">
+              <div className="row"><h2>Document processing</h2><small>{activeJobs.length ? activeJobs.length+" active" : "Recent activity"}</small></div>
               {jobs.slice(0, Math.max(activeJobs.length,3)).map((job:Row)=>(
                 <div className="jobItem" key={job.id}>
                   <div><b>{job.label}</b><small>{job.detail||job.state+" · "+job.done+" of "+job.total}</small></div>
@@ -874,7 +882,7 @@ function Dashboard() {
                       Ingestion and content processing · {total} indexed chunks
                     </p>
                   </div>
-                  <small>Storage · Private local</small>
+                  <small>Storage · {s.runtime?.cloud ? "Private Supabase" : "Private local"}</small>
                 </div>
                 <div className="stages">
                   {[
@@ -997,14 +1005,14 @@ function Dashboard() {
                   <Sparkles />
                   <div>
                     <b>
-                      {model === "Ollama"
+                      {model === "Cloudflare" ? s.runtime.cloudModel : model === "Ollama"
                         ? s.runtime?.ollama
                         : model === "Qwen Local"
                           ? "Qwen · GGUF"
                           : "Exact excerpts"}
                     </b>
                     <small>
-                      {model === "Extractive"
+                      {s.runtime?.cloud ? "Cloudflare processes passages and queries. Use fictional data." : model === "Extractive"
                         ? s.models.length > 1
                           ? "Choose a local model for AI drafts."
                           : "Run START-HP.bat and choose Qwen for local CPU drafts."
@@ -1026,7 +1034,7 @@ function Dashboard() {
                       {history.mode} · {history.model} · {history.ms >= 1000 ? (history.ms/1000).toFixed(2)+" s" : history.ms+" ms"} · Cache{" "}
                       {history.cache}
                     </p>
-                    {history.modelName&&<small>{history.modelName} · {history.cache!=="Miss"?"Cached answer":history.vramMiB==null?"VRAM reading unavailable":history.vramMiB>0?history.vramMiB+" MiB in GPU memory":"No GPU memory reported"}</small>}
+                    {history.modelName&&<small>{history.modelName} · {history.cache!=="Miss"?"Cached answer":history.model==="Cloudflare"?"Workers AI":history.vramMiB==null?"VRAM reading unavailable":history.vramMiB>0?history.vramMiB+" MiB in GPU memory":"No GPU memory reported"}</small>}
                     {history.comparison && (
                       <div className="intervals" aria-label="Interval comparison">
                         <div className="row"><h2>{history.comparison.label}</h2>
@@ -1054,7 +1062,7 @@ function Dashboard() {
                       <details className="timing">
                         <summary>Response timing</summary>
                         <div className="row"><span>Retrieval</span><b>{history.timing.retrieval} ms</b></div>
-                        {history.model!=="Extractive" && <div className="row"><span>Local draft and checks</span><b>{history.timing.draft} ms</b></div>}
+                        {history.model!=="Extractive" && <div className="row"><span>Draft and checks</span><b>{history.timing.draft} ms</b></div>}
                         <div className="row"><span>Comparison</span><b>{history.timing.comparison} ms</b></div>
                       </details>
                     )}
@@ -1148,7 +1156,7 @@ function Dashboard() {
                       task(
                         model === "Extractive"
                           ? "Retrieving and checking evidence"
-                          : "Drafting locally and checking citations…",
+                          : "Drafting and checking citations…",
                         async () => {
                           await api("ask", {
                             q: question,
@@ -1508,7 +1516,7 @@ function Dashboard() {
                           chats.reduce((n, h) => n + h.ms, 0) / chats.length,
                         ) + " ms average"
                       : "No latency samples"}{" "}
-                    · Local compute cost unmeasured
+                    · {s.runtime?.cloud ? "Check usage in Cloudflare" : "Local compute cost unmeasured"}
                   </p>
                 </article>
               )}
@@ -1724,7 +1732,8 @@ function Dashboard() {
                 >
                   <UploadCloud />
                   Drop files here or choose documents
-                  <small>PDF, DOCX, TXT, Markdown · 8 MB per file</small>
+                  <small>PDF, DOCX, TXT, Markdown · {s.runtime?.cloud ? "4 MB per file, 25 PDF pages, 160 passages" : "8 MB per file"}</small>
+                  {s.runtime?.cloud && <small>Fictional files only. Supabase stores uploads and Cloudflare embeds their text.</small>}
                   <small>{s.runtime?.ocr?"English OCR enabled for scanned PDF pages":"Text PDFs only · OCR unavailable"}</small>
                 </button>
               </>

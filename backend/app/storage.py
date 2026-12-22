@@ -1,6 +1,7 @@
 """Local SQLite by default. PostgreSQL is explicitly selected per deployment."""
 import json,os
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
+from . import cloud
 
 def connect(base):
     uri=os.getenv("AEGIS_DATABASE_URL")
@@ -8,6 +9,15 @@ def connect(base):
         return create_engine("sqlite:///"+str(base/"store.db"),connect_args={"timeout":60,"check_same_thread":False})
     if not uri.startswith("postgresql+psycopg://"):
         raise ValueError("Set AEGIS_DATABASE_URL to a postgresql+psycopg connection.")
+    if cloud.enabled():
+        engine = create_engine(uri, pool_pre_ping=True, hide_parameters=True,
+            pool_size=4, max_overflow=2, pool_recycle=240,
+            connect_args={"connect_timeout": 12, "sslmode": "require", "prepare_threshold": None})
+
+        @event.listens_for(engine, "begin")
+        def private_schema(conn):
+            conn.exec_driver_sql("SET LOCAL search_path TO aegis, extensions")
+        return engine
     return create_engine(uri,pool_pre_ping=True,hide_parameters=True,connect_args={"connect_timeout":8})
 
 def postgres(c):
@@ -30,7 +40,11 @@ def run(c,sql,*args):
 def initialize(c):
     # Serialize DDL when a worker and the API start together.
     run(c,"select pg_advisory_xact_lock(27461914)")
-    run(c,"create extension if not exists vector")
+    if cloud.enabled():
+        if c.exec_driver_sql("SELECT current_schema()").scalar() != "aegis":
+            raise RuntimeError("Run scripts/supabase.sql before starting the cloud backend")
+    else:
+        run(c,"create extension if not exists vector")
     for table in (
         "users(id text primary key,email text unique,name text,password text)",
         "spaces(id text primary key,name text,demo int,impact int)",

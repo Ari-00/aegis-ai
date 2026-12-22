@@ -1,8 +1,8 @@
 # AegisAI
 
-A local tool for comparing vendor contracts with internal policies. It shows the clauses behind each finding so a reviewer can check the wording before recording a decision.
+A tool for comparing vendor contracts with internal policies. It shows the clauses behind each finding so a reviewer can check the wording before recording a decision.
 
-[Explore the interactive demo](https://ari-00.github.io/aegis-ai/) · [Run locally](#run-locally) · [Deployment guide](DEPLOYMENT.md) · [Test evidence](#verification)
+[Explore the interactive demo](https://ari-00.github.io/aegis-ai/) · [Run locally](#run-locally) · [Cloud setup](CLOUD.md) · [Local setup](DEPLOYMENT.md) · [Test evidence](#verification)
 
 **Example.** The internal policy requires a backup every 24 hours. Northstar allows 48 hours between backups. Meridian specifies 24 hours. AegisAI flags Northstar and links each interval to its source section.
 
@@ -17,6 +17,10 @@ The browser demo contains 190 precomputed comparisons from one fictional policy 
 - **Questions.** A LangGraph workflow searches, retries selected empty results and checks citations against the selected passages. Optional local generation can draft an answer. A failed check can return excerpts instead.
 - **Review.** Rules compare ten policy topics. They flag missing, ambiguous or conflicting clauses. Reviewers can inspect sources, add notes and track decisions. The rules can miss exceptions or paraphrases.
 - **Storage.** SQLite is the default. An optional PostgreSQL profile supports background workers. The Next.js frontend proxies API calls to FastAPI.
+
+## Hosted portfolio version
+
+[Deploy the full app](CLOUD.md) with Vercel, Render, Supabase and Cloudflare Workers AI. The opt-in cloud profile sends document text and queries to Workers AI, stores the originals in a private Supabase bucket and uses PostgreSQL with pgvector. Use only synthetic documents. The public Pages example above remains independent of these services.
 
 ## Run locally
 

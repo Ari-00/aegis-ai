@@ -13,7 +13,7 @@ from fastapi import (
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from argon2 import PasswordHasher
-from . import storage
+from . import storage, cloud
 from .storage import run
 from .generation import providers, THREADS, CTX, BATCH, LIMIT
 from .analysis import compare, topics
@@ -22,6 +22,7 @@ from . import jobs
 from .corpus import sample
 from .retrieval import ask, index, public, dense, MODES, ROOT
 
+cloud.validate()
 base = Path(os.getenv("DATA_DIR", "private"))
 base.mkdir(mode=0o700, exist_ok=True)
 engine = storage.connect(base)
@@ -97,10 +98,14 @@ hits = collections.defaultdict(collections.deque)
 
 @app.middleware("http")
 async def guard(req: Request, next):
+    if req.url.path != "/health" and not cloud.allowed(req):
+        return Response(status_code=403)
     if req.method != "GET" and req.headers.get("x-aegis") != "1":
         return Response(status_code=403)
     if int(req.headers.get("content-length", "0") or 0) > 9 * 1024**2:
         return Response(status_code=413)
+    if req.url.path == "/health":
+        return await next(req)
     key = (req.client.host if req.client else "", req.url.path.startswith(("/api/auth","/api/account")))
     now = time.time()
     bucket = hits[key]
@@ -182,10 +187,14 @@ def getdoc(c, w, id):
 
 
 def encoder():
+    if cloud.enabled():
+        return "Cloudflare BGE Small"
     return "BGE Small" if dense() else "Hashing"
 
 
 def ingest(c, w, name, kind, data,prepared=None):
+    if cloud.enabled():
+        check(len(data) <= 4194304, "Cloud uploads are limited to 4 MB.", 413)
     digest = sha(data)
     check(
         not one(c, "select id from docs where w=? and digest=?", w, digest),
@@ -206,7 +215,7 @@ def ingest(c, w, name, kind, data,prepared=None):
         rows = prepared[1] if prepared else chunks(data, name, title, id)
     except Exception:
         raise HTTPException(
-            422, "Unsupported, empty or unreadable document. Check OCR and size limits."
+            422, "Check the file format and OCR. Cloud limits are 25 PDF pages and 160 passages." if cloud.enabled() else "Unsupported, empty or unreadable document. Check OCR and size limits."
         )
     if not prepared:
         index(rows)
@@ -225,7 +234,10 @@ def ingest(c, w, name, kind, data,prepared=None):
         encoder(),
     )
     storage.update_vectors(c,w,id,rows)
-    (base / id).write_bytes(data)
+    if cloud.enabled():
+        cloud.original("POST", w, id, data)
+    else:
+        (base / id).write_bytes(data)
     return getdoc(c, w, id)
 
 
@@ -257,7 +269,7 @@ def space(c, u, name, demo=False):
     run(c, "insert into members values(?,?,?)", w, u, "Admin")
     if demo:
         start = time.perf_counter()
-        for i, (title, kind, lines) in enumerate(sample()):
+        for i, (title, kind, lines) in enumerate(sample(4) if cloud.enabled() else sample()):
             d = ingest(c, w, title + ".txt", kind, "\n".join(lines).encode())
             if not i:
                 r = d
@@ -369,7 +381,7 @@ def auth(action: str, p: Credentials, res: Response, req: Request, c=Depends(db)
         max_age=3600,
         httponly=True,
         samesite="strict",
-        secure=os.getenv("HTTPS") == "1",
+        secure=cloud.enabled() or os.getenv("HTTPS") == "1",
     )
     return {"ok": True}
 
@@ -422,6 +434,8 @@ def state(a=Depends(who), c=Depends(db)):
         encoder=encoder(),
         models=providers(),
         runtime=dict(
+            cloud=cloud.enabled(),
+            cloudModel=cloud.MODEL if cloud.enabled() else None,
             database="PostgreSQL · pgvector" if storage.postgres(c) else "SQLite",
             worker=jobs.mode(),
             ocr=bool(ocr_data()),
@@ -482,6 +496,13 @@ def upload(
 def file(id: str, a=Depends(who), c=Depends(db)):
     permitted(c,a,id)
     d = getdoc(c, a["w"], id)
+    if cloud.enabled():
+        from urllib.parse import quote
+        pdf = d["filename"].lower().endswith(".pdf")
+        disposition = "inline" if pdf else "attachment"
+        return Response(cloud.original("GET", a["w"], d["id"]),
+            media_type="application/pdf" if pdf else "application/octet-stream",
+            headers={"Content-Disposition": disposition + "; filename*=UTF-8''" + quote(d["filename"], safe="")})
     return FileResponse(
         base / id,
         filename=d["filename"],
@@ -642,7 +663,10 @@ def execute(action: str, p: Action, req: Request, a=Depends(who), c=Depends(db))
             run(c,"delete from assignments where w=? and finding not in (select id from findings where w=?)",w,w)
             run(c,"delete from restricted_docs where w=? and doc=?",w,p.id)
             run(c, "delete from docs where w=? and id=?", w, p.id)
-            (base / p.id).unlink(missing_ok=True)
+            if cloud.enabled():
+                cloud.original("DELETE", w, d["id"])
+            else:
+                (base / p.id).unlink(missing_ok=True)
         else:
             allow(a, "Analyst")
             index(d["rows"])
@@ -780,6 +804,8 @@ def research(p: Question, a=Depends(who), c=Depends(db)):
             out.update(scope=scope, origin=time.time())
         out["sourceIds"]=[d["id"] for d in selected]
         out["cache"] = cache
+        if p.model == "Cloudflare":
+            out["modelName"] = cloud.MODEL
         if p.model=="Ollama":
             out["modelName"]=os.environ["OLLAMA_MODEL"]
             out["vramMiB"]=None
@@ -791,7 +817,7 @@ def research(p: Question, a=Depends(who), c=Depends(db)):
     except Exception:
         raise HTTPException(
             503,
-            "Local inference failed or returned invalid evidence. Check the model configuration.",
+            "Inference failed or returned invalid evidence. Check the model configuration.",
         )
     check(
         one(
@@ -865,7 +891,7 @@ def tools(name: str, p: Action, a=Depends(who), c=Depends(db)):
 
 @app.get("/health")
 def health():
-    return {"service": "AegisAI", "version": "4.0"}
+    return {"service": "AegisAI", "version": "4.1"}
 
 
 jobs.register(app)

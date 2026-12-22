@@ -2,21 +2,10 @@ import io, os, tempfile, pytest, fitz, uuid
 from docx import Document
 from fastapi.testclient import TestClient
 
-tmp = tempfile.TemporaryDirectory()
-os.environ["DATA_DIR"] = tmp.name
-from backend.app.main import app, engine
-
-
+from backend.app.main import app
 from backend.app.analysis import classify, compare
 from backend.app.ingestion import chunks
 from backend.app.retrieval import ask, index, MODES
-
-
-@pytest.fixture(scope="session", autouse=True)
-def close_test_database():
-    yield
-    engine.dispose()
-    tmp.cleanup()
 
 
 def client():

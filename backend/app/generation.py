@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from fastapi import HTTPException
 import httpx
 from .accelerator import device_options
+from . import cloud
 
 
 def setting(name, default, lo, hi):
@@ -24,6 +25,8 @@ gate = threading.Lock()
 
 
 def providers():
+    if cloud.enabled():
+        return ["Extractive", "Cloudflare"]
     names = ["Extractive"]
     if os.getenv("GGUF") and Path(os.environ["GGUF"]).is_file():
         names.append("Qwen Local")
@@ -159,6 +162,8 @@ def infer(question, rows, model):
         },
         ensure_ascii=False,
     )
+    if model == "Cloudflare":
+        return cloud.draft(system, data, schema, LIMIT)
     if model == "Ollama":
         response = (
             httpx.post(
@@ -212,9 +217,9 @@ def supported_claim(claim, row):
 
 def generate(question, rows, model):
     if model not in providers()[1:]:
-        raise HTTPException(422, "Choose a configured local model.")
+        raise HTTPException(422, "Choose a configured model.")
     if not gate.acquire(blocking=False):
-        raise HTTPException(429, "Another local answer is running. Try again shortly.")
+        raise HTTPException(429, "Another answer is running. Try again shortly.")
     tokens = 0
     try:
         raw, tokens = infer(question, rows[:4], model)
@@ -247,12 +252,13 @@ def generate(question, rows, model):
         return (
             [],
             tokens,
-            "The local response did not pass format checks. Showing original passages.",
+            "The model response did not pass format checks. Showing original passages.",
         )
     except (httpx.HTTPError, ImportError, RuntimeError, OSError):
         return (
             [],
             tokens,
+            "Cloudflare unavailable. Check the quota and token. Showing original passages." if model == "Cloudflare" else
             "Local model unavailable. Check its installation and restart it. Showing original passages.",
         )
     finally:

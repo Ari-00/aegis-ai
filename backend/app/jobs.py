@@ -120,6 +120,8 @@ def register(app):
         name=Path(file.filename or "").name
         m.check(kind in ["Policy","Contract","DPA","SLA","Agreement","Regulation"] and 0<len(name)<200,"Invalid metadata",422)
         data=file.file.read(8388609)
+        if m.cloud.enabled():
+            m.check(len(data) <= 4194304, "Cloud uploads are limited to 4 MB.", 413)
         m.check(0<len(data)<=8388608,"Choose a nonempty file up to 8 MB.",422)
         return enqueue(a,name,kind,2,data)
 
