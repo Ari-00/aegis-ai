@@ -1,0 +1,6 @@
+*
+!requirements.lock
+!backend
+!backend/**
+**/__pycache__
+!requirements-postgres.txt

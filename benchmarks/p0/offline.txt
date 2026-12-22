@@ -1,0 +1,1 @@
+['demo dashboard', '390px viewport', '820px viewport', '1366px viewport', 'automatic Ollama selection', 'offline Ollama fallback with calculated comparison', 'fallback citation opens original text']

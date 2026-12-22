@@ -1,0 +1,53 @@
+name: aegis-pro
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  restart: unless-stopped
+  depends_on:
+    database:
+      condition: service_healthy
+  stop_grace_period: 1m
+  volumes:
+    - shared:/app/private
+    - ./models:/app/models:ro
+  environment:
+    AEGIS_WORKERS: external
+    AEGIS_DATABASE_URL: postgresql+psycopg://aegis:${AEGIS_DB_PASSWORD:?Generate a local password first}@database:5432/aegis
+    DEMO: ${DEMO:-1}
+    REGISTER: ${REGISTER:-1}
+services:
+  database:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${AEGIS_DB_ADMIN:?Set a separate administrator secret}
+      POSTGRES_DB: aegis
+      AEGIS_DB_PASSWORD: ${AEGIS_DB_PASSWORD:?Set an application secret}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","postgres","-d","aegis"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  api:
+    <<: *runtime
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  worker:
+    <<: *runtime
+    command: ["python","-m","backend.worker"]
+  web:
+    build: frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  pgdata: {}
+  shared: {}

@@ -1,0 +1,452 @@
+[
+  {
+    "q": "Redwood: Is multi-factor authentication required for administrators?",
+    "id": "16-5",
+    "answer": "Redwood \u2022 Multi-factor authentication is required for administrator access.",
+    "category": "Access control",
+    "doc": 16,
+    "split": "test",
+    "qid": 0
+  },
+  {
+    "q": "Sequoia: Where is data residency limited to?",
+    "id": "6-4",
+    "answer": "Sequoia \u2022 Data residency is limited to Germany.",
+    "category": "Data residency",
+    "doc": 6,
+    "split": "validation",
+    "qid": 1
+  },
+  {
+    "q": "Redwood: When must user profiles be deleted on request?",
+    "id": "16-9",
+    "answer": "Redwood \u2022 Delete user profiles within 10 days of request.",
+    "category": "Data deletion",
+    "doc": 16,
+    "split": "development",
+    "qid": 2
+  },
+  {
+    "q": "Harbor: What is the security incident reporting deadline?",
+    "id": "10-2",
+    "answer": "Harbor \u2022 Report security incidents within 72 hours of discovery.",
+    "category": "Incident reporting",
+    "doc": 10,
+    "split": "development",
+    "qid": 3
+  },
+  {
+    "q": "Summit: Is multi-factor authentication required for administrators?",
+    "id": "18-6",
+    "answer": "Summit \u2022 Multi-factor authentication is required for administrator access.",
+    "category": "Access control",
+    "doc": 18,
+    "split": "development",
+    "qid": 4
+  },
+  {
+    "q": "What is the cafeteria menu?",
+    "id": null,
+    "answer": null,
+    "category": "Unanswerable",
+    "doc": null,
+    "split": "test",
+    "qid": 5
+  },
+  {
+    "q": "Alto: How long may customer records be kept after termination?",
+    "id": "13-1",
+    "answer": "Alto \u2022 Customer records must be erased within 90 days after termination.",
+    "category": "Data retention",
+    "doc": 13,
+    "split": "validation",
+    "qid": 6
+  },
+  {
+    "q": "Delta: What is the deadline to restore service?",
+    "id": "19-9",
+    "answer": "Delta \u2022 Restore service within 2 hours of outage.",
+    "category": "Service restoration",
+    "doc": 19,
+    "split": "development",
+    "qid": 7
+  },
+  {
+    "q": "Lumen: What is the security incident reporting deadline?",
+    "id": "7-2",
+    "answer": "Lumen \u2022 Report security incidents within 72 hours of discovery.",
+    "category": "Incident reporting",
+    "doc": 7,
+    "split": "development",
+    "qid": 8
+  },
+  {
+    "q": "Delta: Where is data residency limited to?",
+    "id": "19-5",
+    "answer": "Delta \u2022 Data residency is limited to Germany.",
+    "category": "Data residency",
+    "doc": 19,
+    "split": "development",
+    "qid": 9
+  },
+  {
+    "q": "Harbor: How long may customer records be kept after termination?",
+    "id": "10-1",
+    "answer": "Harbor \u2022 Customer records must be erased within 90 days after termination.",
+    "category": "Data retention",
+    "doc": 10,
+    "split": "test",
+    "qid": 10
+  },
+  {
+    "q": "Pinecrest: Where is data residency limited to?",
+    "id": "12-5",
+    "answer": "Pinecrest \u2022 Data residency is limited to India.",
+    "category": "Data residency",
+    "doc": 12,
+    "split": "validation",
+    "qid": 11
+  },
+  {
+    "q": "Internal: Is multi-factor authentication required for administrators?",
+    "id": "0-6",
+    "answer": "Multi-factor authentication is required for administrator access.",
+    "category": "Access control",
+    "doc": 0,
+    "split": "development",
+    "qid": 12
+  },
+  {
+    "q": "Internal: How often is a backup made?",
+    "id": "0-7",
+    "answer": "Complete a backup every 24 hours.",
+    "category": "Backup recovery",
+    "doc": 0,
+    "split": "development",
+    "qid": 13
+  },
+  {
+    "q": "Finch: Do subcontractors need prior approval?",
+    "id": "4-3",
+    "answer": "Finch \u2022 Subcontractors must obtain prior written approval.",
+    "category": "Subcontractor terms",
+    "doc": 4,
+    "split": "development",
+    "qid": 14
+  },
+  {
+    "q": "Arcwell: How often is a backup made?",
+    "id": "5-7",
+    "answer": "Arcwell \u2022 Complete a backup every 48 hours.",
+    "category": "Backup recovery",
+    "doc": 5,
+    "split": "test",
+    "qid": 15
+  },
+  {
+    "q": "Onyx: When must user profiles be deleted on request?",
+    "id": "17-10",
+    "answer": "Onyx \u2022 Delete user profiles within 10 days of request.",
+    "category": "Data deletion",
+    "doc": 17,
+    "split": "validation",
+    "qid": 16
+  },
+  {
+    "q": "Finch: What is the security incident reporting deadline?",
+    "id": "4-2",
+    "answer": "Finch \u2022 Report security incidents within 12 hours of discovery.",
+    "category": "Incident reporting",
+    "doc": 4,
+    "split": "development",
+    "qid": 17
+  },
+  {
+    "q": "Onyx: How many years does confidentiality survive?",
+    "id": "17-8",
+    "answer": "Onyx \u2022 Confidentiality obligations survive for 3 years after termination.",
+    "category": "Confidentiality",
+    "doc": 17,
+    "split": "development",
+    "qid": 18
+  },
+  {
+    "q": "Sequoia: Is multi-factor authentication required for administrators?",
+    "id": "6-5",
+    "answer": "Sequoia \u2022 Multi-factor authentication is required for administrator access.",
+    "category": "Access control",
+    "doc": 6,
+    "split": "development",
+    "qid": 19
+  },
+  {
+    "q": "Onyx: What is the deadline to restore service?",
+    "id": "17-9",
+    "answer": "Onyx \u2022 Restore service within 8 hours of outage.",
+    "category": "Service restoration",
+    "doc": 17,
+    "split": "test",
+    "qid": 20
+  },
+  {
+    "q": "Lumen: How many years does confidentiality survive?",
+    "id": "7-8",
+    "answer": "Lumen \u2022 Confidentiality obligations survive for 3 years after termination.",
+    "category": "Confidentiality",
+    "doc": 7,
+    "split": "validation",
+    "qid": 21
+  },
+  {
+    "q": "Clearview: Is multi-factor authentication required for administrators?",
+    "id": "14-6",
+    "answer": "Clearview \u2022 Multi-factor authentication is optional for administrator access.",
+    "category": "Access control",
+    "doc": 14,
+    "split": "development",
+    "qid": 22
+  },
+  {
+    "q": "What is the tax rate?",
+    "id": null,
+    "answer": null,
+    "category": "Unanswerable",
+    "doc": null,
+    "split": "development",
+    "qid": 23
+  },
+  {
+    "q": "Arcwell: Where is data residency limited to?",
+    "id": "5-5",
+    "answer": "Arcwell \u2022 Data residency is limited to Germany.",
+    "category": "Data residency",
+    "doc": 5,
+    "split": "development",
+    "qid": 24
+  },
+  {
+    "q": "Summit: Where is data residency limited to?",
+    "id": "18-5",
+    "answer": "Summit \u2022 Data residency is limited to India.",
+    "category": "Data residency",
+    "doc": 18,
+    "split": "test",
+    "qid": 25
+  },
+  {
+    "q": "Northstar: What is the security incident reporting deadline?",
+    "id": "1-2",
+    "answer": "Northstar \u2022 Report security incidents promptly after discovery.",
+    "category": "Incident reporting",
+    "doc": 1,
+    "split": "validation",
+    "qid": 26
+  },
+  {
+    "q": "Vela: How often is a backup made?",
+    "id": "9-7",
+    "answer": "Vela \u2022 Complete a backup every 24 hours.",
+    "category": "Backup recovery",
+    "doc": 9,
+    "split": "development",
+    "qid": 27
+  },
+  {
+    "q": "Harbor: Can customers audit operations annually?",
+    "id": "10-4",
+    "answer": "Harbor \u2022 The customer may not audit our operations annually.",
+    "category": "Audit rights",
+    "doc": 10,
+    "split": "development",
+    "qid": 28
+  },
+  {
+    "q": "Juniper: How often is a backup made?",
+    "id": "8-7",
+    "answer": "Juniper \u2022 Complete a backup every 48 hours.",
+    "category": "Backup recovery",
+    "doc": 8,
+    "split": "development",
+    "qid": 29
+  },
+  {
+    "q": "What is the parking fee?",
+    "id": null,
+    "answer": null,
+    "category": "Unanswerable",
+    "doc": null,
+    "split": "test",
+    "qid": 30
+  },
+  {
+    "q": "Onyx: Do subcontractors need prior approval?",
+    "id": "17-3",
+    "answer": "Onyx \u2022 Subcontractors must obtain prior written approval.",
+    "category": "Subcontractor terms",
+    "doc": 17,
+    "split": "validation",
+    "qid": 31
+  },
+  {
+    "q": "Clearview: Can customers audit operations annually?",
+    "id": "14-4",
+    "answer": "Clearview \u2022 The customer may not audit our operations annually.",
+    "category": "Audit rights",
+    "doc": 14,
+    "split": "development",
+    "qid": 32
+  },
+  {
+    "q": "Meridian: What is the deadline to restore service?",
+    "id": "2-9",
+    "answer": "Meridian \u2022 Restore service within 8 hours of outage. Except during scheduled maintenance.",
+    "category": "Service restoration",
+    "doc": 2,
+    "split": "development",
+    "qid": 33
+  },
+  {
+    "q": "Internal: When must user profiles be deleted on request?",
+    "id": "0-10",
+    "answer": "Delete user profiles within 10 days of request.",
+    "category": "Data deletion",
+    "doc": 0,
+    "split": "development",
+    "qid": 34
+  },
+  {
+    "q": "What is the vacation entitlement?",
+    "id": null,
+    "answer": null,
+    "category": "Unanswerable",
+    "doc": null,
+    "split": "test",
+    "qid": 35
+  },
+  {
+    "q": "What is the maternity allowance?",
+    "id": null,
+    "answer": null,
+    "category": "Unanswerable",
+    "doc": null,
+    "split": "validation",
+    "qid": 36
+  },
+  {
+    "q": "Cobalt: How often is a backup made?",
+    "id": "3-7",
+    "answer": "Cobalt \u2022 Complete a backup every 12 hours.",
+    "category": "Backup recovery",
+    "doc": 3,
+    "split": "development",
+    "qid": 37
+  },
+  {
+    "q": "Sequoia: Can customers audit operations annually?",
+    "id": "6-3",
+    "answer": "Sequoia \u2022 The customer may audit our operations annually.",
+    "category": "Audit rights",
+    "doc": 6,
+    "split": "development",
+    "qid": 38
+  },
+  {
+    "q": "Onyx: How long may customer records be kept after termination?",
+    "id": "17-1",
+    "answer": "Onyx \u2022 Customer records may be retained for up to 60 days after termination.",
+    "category": "Data retention",
+    "doc": 17,
+    "split": "development",
+    "qid": 39
+  },
+  {
+    "q": "Finch: Can customers audit operations annually?",
+    "id": "4-4",
+    "answer": "Finch \u2022 The customer may audit our operations annually.",
+    "category": "Audit rights",
+    "doc": 4,
+    "split": "test",
+    "qid": 40
+  },
+  {
+    "q": "Delta: When must user profiles be deleted on request?",
+    "id": "19-10",
+    "answer": "Delta \u2022 Delete user profiles within 10 days of request.",
+    "category": "Data deletion",
+    "doc": 19,
+    "split": "validation",
+    "qid": 41
+  },
+  {
+    "q": "Meridian: Do subcontractors need prior approval?",
+    "id": "2-3",
+    "answer": "Meridian \u2022 Subcontractors must obtain prior written approval.",
+    "category": "Subcontractor terms",
+    "doc": 2,
+    "split": "development",
+    "qid": 42
+  },
+  {
+    "q": "Delta: What is the security incident reporting deadline?",
+    "id": "19-2",
+    "answer": "Delta \u2022 Report security incidents within 72 hours of discovery.",
+    "category": "Incident reporting",
+    "doc": 19,
+    "split": "development",
+    "qid": 43
+  },
+  {
+    "q": "Finch: Where is data residency limited to?",
+    "id": "4-5",
+    "answer": "Finch \u2022 Data residency is limited to India.",
+    "category": "Data residency",
+    "doc": 4,
+    "split": "development",
+    "qid": 44
+  },
+  {
+    "q": "Clearview: How long may customer records be kept after termination?",
+    "id": "14-1",
+    "answer": "Clearview \u2022 Customer records may be retained for up to 180 days after termination.",
+    "category": "Data retention",
+    "doc": 14,
+    "split": "test",
+    "qid": 45
+  },
+  {
+    "q": "Juniper: How many years does confidentiality survive?",
+    "id": "8-8",
+    "answer": "Juniper \u2022 Confidentiality obligations survive for 7 years after termination.",
+    "category": "Confidentiality",
+    "doc": 8,
+    "split": "validation",
+    "qid": 46
+  },
+  {
+    "q": "Internal: What is the security incident reporting deadline?",
+    "id": "0-2",
+    "answer": "Report security incidents within 24 hours of discovery.",
+    "category": "Incident reporting",
+    "doc": 0,
+    "split": "development",
+    "qid": 47
+  },
+  {
+    "q": "Meridian: Is multi-factor authentication required for administrators?",
+    "id": "2-6",
+    "answer": "Meridian \u2022 Multi-factor authentication is required for administrator access.",
+    "category": "Access control",
+    "doc": 2,
+    "split": "development",
+    "qid": 48
+  },
+  {
+    "q": "Internal: Can customers audit operations annually?",
+    "id": "0-4",
+    "answer": "The customer may audit our operations annually.",
+    "category": "Audit rights",
+    "doc": 0,
+    "split": "development",
+    "qid": 49
+  }
+]

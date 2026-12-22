@@ -1,0 +1,1 @@
+{"postgres": "16.2", "pgvector": "0.6.2", "workers": 2, "uploads": 8, "overlapping_batches": 2, "unique_checks": 7, "scoped_vector": true, "cascade": true, "isolated": true}

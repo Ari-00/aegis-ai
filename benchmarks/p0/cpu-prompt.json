@@ -1,0 +1,198 @@
+[
+  {
+    "q": "Compare the backup requirements of Northstar and Meridian. Identify compliance conflicts against the internal security standard, calculate the difference in hours, and provide supporting document citations.",
+    "cache": "Miss",
+    "ms": 15003.37,
+    "tokens": 320,
+    "kind": "Generated draft",
+    "answer": "Backup frequency. [1] Internal Security Standard \u00b7 24 hours \u00b7 Policy baseline. [3] Northstar Master Agreement \u00b7 48 hours \u00b7 Potential conflict \u00b7 24 hours longer. [2] Meridian Data Processing Addendum \u00b7 24 hours \u00b7 Matches \u00b7 0 hours difference.\n[1] Internal Security Standard requires a backup every 24 hours.\n[2] Meridian Data Processing Addendum states a backup every 24 hours.\n[3] Northstar Master Agreement mandates a backup every 48 hours.",
+    "warning": "",
+    "comparison": {
+      "label": "Backup frequency",
+      "items": [
+        {
+          "source": 1,
+          "title": "Internal Security Standard",
+          "hours": 24,
+          "delta": 0,
+          "duration": "24 hours",
+          "verdict": "Policy baseline"
+        },
+        {
+          "source": 3,
+          "title": "Northstar Master Agreement",
+          "hours": 48,
+          "delta": 24,
+          "duration": "48 hours",
+          "verdict": "Potential conflict \u00b7 24 hours longer"
+        },
+        {
+          "source": 2,
+          "title": "Meridian Data Processing Addendum",
+          "hours": 24,
+          "delta": 0,
+          "duration": "24 hours",
+          "verdict": "Matches \u00b7 0 hours difference"
+        }
+      ]
+    },
+    "claims": [
+      {
+        "source": 1,
+        "text": "Internal Security Standard requires a backup every 24 hours."
+      },
+      {
+        "source": 2,
+        "text": "Meridian Data Processing Addendum states a backup every 24 hours."
+      },
+      {
+        "source": 3,
+        "text": "Northstar Master Agreement mandates a backup every 48 hours."
+      }
+    ],
+    "hits": [
+      {
+        "id": "4725aa0f04d5eb3d5f770fea-7",
+        "doc": "4725aa0f04d5eb3d5f770fea",
+        "title": "Internal Security Standard",
+        "page": null,
+        "section": 7,
+        "text": "Complete a backup every 24 hours.",
+        "rankScore": 0.03252
+      },
+      {
+        "id": "ee769c99f897b4cf7d2e08ca-7",
+        "doc": "ee769c99f897b4cf7d2e08ca",
+        "title": "Meridian Data Processing Addendum",
+        "page": null,
+        "section": 7,
+        "text": "Meridian \u2022 Complete a backup every 24 hours.",
+        "rankScore": 0.03252
+      },
+      {
+        "id": "c53fe3dd70b430194c63b8a0-6",
+        "doc": "c53fe3dd70b430194c63b8a0",
+        "title": "Northstar Master Agreement",
+        "page": null,
+        "section": 6,
+        "text": "Northstar \u2022 Complete a backup every 48 hours.",
+        "rankScore": 0.03252
+      }
+    ]
+  },
+  {
+    "q": "How often must Cobalt complete a backup?",
+    "cache": "Miss",
+    "ms": 4857.88,
+    "tokens": 188,
+    "kind": "Source excerpts",
+    "answer": "A generated claim failed a source check. Showing original passages.\n[1] Cobalt \u2022 Complete a backup every 12 hours.",
+    "warning": "A generated claim failed a source check. Showing original passages.",
+    "comparison": null,
+    "claims": [],
+    "hits": [
+      {
+        "id": "2b24b55ba166ddb11857b279-7",
+        "doc": "2b24b55ba166ddb11857b279",
+        "title": "Cobalt Service Schedule",
+        "page": null,
+        "section": 7,
+        "text": "Cobalt \u2022 Complete a backup every 12 hours.",
+        "rankScore": 0.03279
+      }
+    ]
+  },
+  {
+    "q": "What is the company's employee salary structure?",
+    "cache": "Miss",
+    "ms": 198.64,
+    "tokens": 0,
+    "kind": "No evidence",
+    "answer": "Insufficient evidence in the selected documents.",
+    "warning": "",
+    "comparison": null,
+    "claims": [],
+    "hits": []
+  },
+  {
+    "q": "Compare the backup requirements of Northstar and Meridian. Identify compliance conflicts against the internal security standard, calculate the difference in hours, and provide supporting document citations.",
+    "cache": "Exact",
+    "ms": 25.73,
+    "tokens": 0,
+    "kind": "Generated draft",
+    "answer": "Backup frequency. [1] Internal Security Standard \u00b7 24 hours \u00b7 Policy baseline. [3] Northstar Master Agreement \u00b7 48 hours \u00b7 Potential conflict \u00b7 24 hours longer. [2] Meridian Data Processing Addendum \u00b7 24 hours \u00b7 Matches \u00b7 0 hours difference.\n[1] Internal Security Standard requires a backup every 24 hours.\n[2] Meridian Data Processing Addendum states a backup every 24 hours.\n[3] Northstar Master Agreement mandates a backup every 48 hours.",
+    "warning": "",
+    "comparison": {
+      "label": "Backup frequency",
+      "items": [
+        {
+          "source": 1,
+          "title": "Internal Security Standard",
+          "hours": 24,
+          "delta": 0,
+          "duration": "24 hours",
+          "verdict": "Policy baseline"
+        },
+        {
+          "source": 3,
+          "title": "Northstar Master Agreement",
+          "hours": 48,
+          "delta": 24,
+          "duration": "48 hours",
+          "verdict": "Potential conflict \u00b7 24 hours longer"
+        },
+        {
+          "source": 2,
+          "title": "Meridian Data Processing Addendum",
+          "hours": 24,
+          "delta": 0,
+          "duration": "24 hours",
+          "verdict": "Matches \u00b7 0 hours difference"
+        }
+      ]
+    },
+    "claims": [
+      {
+        "source": 1,
+        "text": "Internal Security Standard requires a backup every 24 hours."
+      },
+      {
+        "source": 2,
+        "text": "Meridian Data Processing Addendum states a backup every 24 hours."
+      },
+      {
+        "source": 3,
+        "text": "Northstar Master Agreement mandates a backup every 48 hours."
+      }
+    ],
+    "hits": [
+      {
+        "id": "4725aa0f04d5eb3d5f770fea-7",
+        "doc": "4725aa0f04d5eb3d5f770fea",
+        "title": "Internal Security Standard",
+        "page": null,
+        "section": 7,
+        "text": "Complete a backup every 24 hours.",
+        "rankScore": 0.03252
+      },
+      {
+        "id": "ee769c99f897b4cf7d2e08ca-7",
+        "doc": "ee769c99f897b4cf7d2e08ca",
+        "title": "Meridian Data Processing Addendum",
+        "page": null,
+        "section": 7,
+        "text": "Meridian \u2022 Complete a backup every 24 hours.",
+        "rankScore": 0.03252
+      },
+      {
+        "id": "c53fe3dd70b430194c63b8a0-6",
+        "doc": "c53fe3dd70b430194c63b8a0",
+        "title": "Northstar Master Agreement",
+        "page": null,
+        "section": 6,
+        "text": "Northstar \u2022 Complete a backup every 48 hours.",
+        "rankScore": 0.03252
+      }
+    ]
+  }
+]

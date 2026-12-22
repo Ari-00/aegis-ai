@@ -1,0 +1,24 @@
+{
+  "dimensions": 384,
+  "results": {
+    "Vector": {
+      "first": "0",
+      "models": [
+        "bge"
+      ]
+    },
+    "Hybrid": {
+      "first": "0",
+      "models": [
+        "bge"
+      ]
+    },
+    "Reranked": {
+      "first": "0",
+      "models": [
+        "bge",
+        "rerank"
+      ]
+    }
+  }
+}

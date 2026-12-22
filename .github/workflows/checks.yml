@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.lock
+      - run: python -m pytest --cov=backend/app --cov-fail-under=80
+      - run: python -m scripts.export_demo && git diff --exit-code -- docs/data.js
+      - run: PYTHONPATH=. python tests/mcp_demo.py
+      - run: npm ci && npm test && npm run build
+        working-directory: frontend
+      - run: python -m playwright install --with-deps chromium
+      - run: PYTHONPATH=. python tests/browser_p0.py
+      - run: docker compose config --quiet
+      - run: docker compose -f compose.postgres.yaml config --quiet
+        env:
+          AEGIS_DB_ADMIN: validation-only
+          AEGIS_DB_PASSWORD: validation-only
+      - run: pip install -r requirements-postgres.txt pgserver==0.1.4
+      - run: python scripts/check_postgres.py

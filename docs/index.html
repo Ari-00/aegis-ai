@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AegisAI | Compare contract clauses</title>
+<link rel="stylesheet" href="style.css">
+<header><div><strong>AegisAI</strong><a href="https://github.com/Ari-00/aegis-ai">View on GitHub ↗</a></div></header>
+<main>
+<h1>Compare contract clauses</h1>
+<p>Explore precomputed findings from 19 fictional contracts. Change the vendor or requirement to check the original wording.</p>
+<div class="fields">
+<label>Vendor document<select id="vendor"></select></label>
+<label>Requirement<select id="topic"></select></label>
+</div>
+<section aria-live="polite">
+<div class="spread">
+<article><h2 id="policy"></h2><blockquote id="reference"></blockquote></article>
+<article><h2 id="contract"></h2><blockquote id="target"></blockquote></article>
+</div>
+<aside><h2 id="status"></h2><p id="reason"></p><p id="action"></p></aside>
+</section>
+<footer>Rule-based comparison for human review. The <a href="https://github.com/Ari-00/aegis-ai#run-locally">local app</a> also supports uploads, cited answers and review history.</footer>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</html>
