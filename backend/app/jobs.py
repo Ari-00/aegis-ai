@@ -64,7 +64,7 @@ def process(key):
                     ref=m.getdoc(c,w,work["reference"])
                     other=m.getdoc(c,w,target)
                     n=m.assess(c,w,ref,other,work["category"],work["impact"])
-                    m.log(c,a,f"Batch compared {target} · {n} new checks")
+                    m.log(c,a,f"Batch compared {target} · {n} new check{'' if n == 1 else 's'}")
                     progress(c,key,"Comparing",i+1)
             with m.engine.begin() as c:
                 progress(c,key,"Ready",job["total"],"Existing decisions preserved",True)

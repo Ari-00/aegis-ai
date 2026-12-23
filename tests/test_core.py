@@ -74,7 +74,7 @@ def test_workflow():
         "Target.txt",
         "Customer records may be retained for 180 days after termination.",
     )
-    assert do(c, "analyze", id=a, value=b).json()["message"].startswith("1")
+    assert do(c, "analyze", id=a, value=b).json()["message"].startswith("1 new check.")
     f = state(c)["findings"][0]
     assert f["score"] == 25 and "150 days" in f["reason"]
     assert do(

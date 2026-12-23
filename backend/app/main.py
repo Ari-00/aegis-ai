@@ -576,7 +576,7 @@ def execute(action: str, p: Action, req: Request, a=Depends(who), c=Depends(db))
         log(c, a, "Compared clauses", start)
         return dict(
             message=(
-                f"{n} new checks. Existing decisions retained."
+                f"{n} new check{'' if n == 1 else 's'}. Existing decisions retained."
                 if n
                 else "No new checks. Verify reference wording or open existing results."
             )

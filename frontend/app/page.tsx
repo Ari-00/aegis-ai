@@ -950,7 +950,10 @@ function Dashboard() {
                       focus(i);
                     }}
                   >
-                    {h.q}
+                    <span style={{display:"block"}}>{h.q}</span>
+                    <small>
+                      {Array.from(new Set(h.hits.map((hit: Row) => hit.title))).join(" · ") || "No matching passages"}
+                    </small>
                   </button>
                 ))}
                 {chats.length > 0 && (
@@ -1834,6 +1837,8 @@ function Dashboard() {
                   onClick={async () => {
                     await action("delete", { id: selected.id });
                     scope([]);
+                    reply(false);
+                    focus(0);
                     setResults([]);
                     contract("");
                     policy("");
