@@ -27,7 +27,7 @@ The backend sends passage text, titles and queries to [BGE Small](https://develo
 
 ## 4. Deploy the API on Render
 
-Choose two different random values with a password manager. Use 48 alphanumeric characters for AEGIS_PROXY_KEY and 24 for AEGIS_SITE_PASSWORD. Only the proxy key goes into both dashboards. Keep both out of source control.
+Generate a random 48-character alphanumeric AEGIS_PROXY_KEY and store it in both dashboards. Keep it out of source control.
 
 Choose **New → Blueprint**. Connect the GitHub repository and select the branch containing [render.yaml](render.yaml). Confirm the plan says Free. Supply the six requested values, then deploy.
 
@@ -53,13 +53,12 @@ Use [Vercel Hobby](https://vercel.com/pricing) for personal, non-commercial use.
 | AEGIS_CLOUD | 1 |
 | API_URL | Render HTTPS origin without a trailing slash or /api |
 | AEGIS_PROXY_KEY | Exactly the same proxy key as Render |
-| AEGIS_SITE_PASSWORD | Separate 24-character reviewer password |
 
 Use the same branch as Render. If the cloud code is on a non-default branch, configure that branch for production or deploy a trusted preview with these variables scoped to that branch. Redeploy after changing variables. Never add a NEXT_PUBLIC_ prefix to credentials.
 
 ## 6. Verify before sharing
 
-1. Open the Vercel URL. Enter **reviewer** and the site password in the browser prompt. This gate protects the free quotas. Use a separate app account for persistent data. A demo workspace uses four fictional documents and cannot be recovered by email.
+1. Open the Vercel URL. The app opens directly. Public demo usage consumes free quotas. Use a separate app account for persistent data. A demo workspace uses four fictional documents and cannot be recovered by email.
 2. Choose **Explore a private demo**. In AI Workspace select **Cloudflare**, **Agentic** and Top 4. Ask “Compare the backup requirements of Northstar and Meridian against the internal security standard. Calculate the difference in hours.” Check all three sources and differences of 24 and 0 hours.
 3. Look for **Generated draft** on a fresh answer and confirm usage in Cloudflare. Excerpts alone verify retrieval only. If drafts repeatedly fail, check the API token, model availability, response checks and quota.
 4. Sign out, create a persistent app account with fictional details, then upload [Reference.txt](tests/fixtures/Reference.txt) and [Vendor.txt](tests/fixtures/Vendor.txt). Compare them and save a review note. Sign out and back in. Confirm both originals open and the review persists after a Render restart.
@@ -70,5 +69,5 @@ Use the same branch as Render. If the cloud code is on a non-default branch, con
 - [Render Free](https://render.com/docs/free) sleeps after 15 idle minutes. Wait for startup and retry once. Incomplete queued jobs with saved payloads resume on startup. For failed jobs resolve the cause and upload again.
 - [Supabase Free](https://supabase.com/kb/faqs/platform/free-project-pausing) can pause inactive projects. Restore the project from its dashboard before restarting Render. Database and object storage are separate services. After failed writes, check for orphaned files before removing any data.
 - [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) has a daily free allocation. Indexing also consumes it. Review usage on all four dashboards, including Vercel [request limits](https://vercel.com/docs/functions/limitations).
-- If the browser keeps prompting, check the reviewer password. For API 403, compare the proxy keys. For connection failures check the session pooler host, project reference and password. For upload failures check the private bucket, file limits and server key.
+- For API 403, compare the proxy keys. For connection failures check the session pooler host, project reference and password. For upload failures check the private bucket, file limits and server key.
 - To switch back to local development, unset the cloud variables and database URL, then rebuild the UI. Local records do not migrate automatically. Do not use cloud credentials during local tests.

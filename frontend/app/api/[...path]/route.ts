@@ -1,13 +1,9 @@
-import { checkAccess } from "../../../access";
-
 export const runtime = "nodejs";
 export const maxDuration = 180;
 export const dynamic = "force-dynamic";
 
 async function forward(request: Request) {
   if (process.env.AEGIS_CLOUD !== "1") return new Response(null, { status: 404 });
-  const denied = checkAccess(request);
-  if (denied) return denied;
 
   const key = process.env.AEGIS_PROXY_KEY || "";
   const origin = process.env.API_URL || "";

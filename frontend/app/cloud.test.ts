@@ -10,14 +10,17 @@ function setup() {
   vi.stubEnv("AEGIS_CLOUD", "1");
   vi.stubEnv("API_URL", "https://backend.example.org");
   vi.stubEnv("AEGIS_PROXY_KEY", "z".repeat(40));
-  vi.stubEnv("AEGIS_SITE_PASSWORD", "y".repeat(20));
-  return { authorization: "Basic " + btoa("reviewer:" + "y".repeat(20)) };
+  return {};
 }
 
-test("cloud API requires both reviewer credentials and the POST marker", async () => {
+test("cloud API passes through app login and requires the POST marker", async () => {
   const headers = setup();
   const url = "https://example.org/api/auth/register";
-  expect((await GET(new Request(url))).status).toBe(401);
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 401 })));
+  const response = await GET(new Request("https://example.org/api/state"));
+  expect(response.status).toBe(401);
+  expect(response.headers.has("www-authenticate")).toBe(false);
+  expect(fetch).toHaveBeenCalledOnce();
   expect((await POST(new Request(url, { method: "POST", headers }))).status).toBe(403);
 });
 

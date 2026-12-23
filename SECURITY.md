@@ -1,6 +1,6 @@
 # Security boundary
 
-The optional [cloud deployment](CLOUD.md) is intended for limited portfolio access with synthetic material. Use a dedicated Supabase project. Its secret key is privileged and belongs only on the backend. Vercel holds a reviewer password and a separate shared API key. Rotate both after unintended disclosure. Cloudflare receives text during indexing and search, even in Extractive mode. Do not enter personal or confidential information. A shared reviewer password does not replace per-user access control.
+The optional [cloud deployment](CLOUD.md) is intended for limited portfolio access with synthetic material. Use a dedicated Supabase project. Its secret key is privileged and belongs only on the backend. Vercel holds the shared backend API key. Rotate it after unintended disclosure. Cloudflare receives text during indexing and search, even in Extractive mode. Do not enter personal or confidential information. The sign-in page is public. Demo and registration requests can consume shared quotas.
 
 ## Local profile
 
