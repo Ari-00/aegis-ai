@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from "react";
 import { test, expect, vi, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import App from "./page";
 afterEach(() => {
   cleanup();
@@ -42,4 +42,12 @@ test("shows empty real workspace and opens upload dialog", async () => {
   expect(screen.getByRole("dialog")).toBeTruthy();
   fireEvent.keyDown(window, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
+  const docs = screen.getByTitle("Documents");
+  fireEvent.click(docs);
+  expect(location.search).toBe("?view=documents");
+  fireEvent.click(docs);
+  window.history.back();
+  await waitFor(() => expect(screen.getByTitle("Overview").getAttribute("aria-current")).toBe("page"));
+  window.history.forward();
+  await waitFor(() => expect(docs.getAttribute("aria-current")).toBe("page"));
 });

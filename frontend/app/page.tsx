@@ -68,6 +68,7 @@ const pages = [
   "Audit Logs",
   "Settings",
 ];
+const views = pages.map(name => name.toLowerCase().split(" ").join("-"));
 const icons = [
   LayoutGrid,
   Sparkles,
@@ -233,7 +234,27 @@ function Dashboard() {
       }
     }
   },[s]);
+  useEffect(() => {
+    function restoreView() {
+      const view = new URL(window.location.href).searchParams.get("view");
+      changeView(Math.max(0, views.indexOf(view || "")));
+    }
+    restoreView();
+    window.addEventListener("popstate", restoreView);
+    return () => window.removeEventListener("popstate", restoreView);
+  }, []);
+
   function nav(i: number) {
+    if (i !== page) {
+      const url = new URL(window.location.href);
+      if (i === 0) url.searchParams.delete("view");
+      else url.searchParams.set("view", views[i]);
+      window.history.pushState(null, "", url);
+    }
+    changeView(i);
+  }
+
+  function changeView(i: number) {
     reply(false);
     go(i);
     open(false);
