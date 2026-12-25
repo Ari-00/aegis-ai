@@ -4,6 +4,8 @@ A tool for comparing vendor contracts with internal policies. It shows the claus
 
 [![Live App](https://img.shields.io/badge/Live%20App-Visit%20Website-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://aegis-ai-ruby.vercel.app/)
 
+**Use fictional documents only.** The live app stores uploaded files in Supabase and sends passages and questions to Cloudflare Workers AI. To explore without uploading files, choose **Explore a private demo** on the sign-in page.
+
 [Run locally](#run-locally) · [Cloud setup](CLOUD.md) · [Local setup](DEPLOYMENT.md) · [Test evidence](#verification)
 
 **Example.** The internal policy requires a backup every 24 hours. Northstar allows 48 hours between backups. Meridian specifies 24 hours. AegisAI flags Northstar and links each interval to its source section.
@@ -22,7 +24,7 @@ The separate static example in [docs](docs/) contains 190 precomputed comparison
 
 ## Hosted portfolio version
 
-[Deploy the full app](CLOUD.md) with Vercel, Render, Supabase and Cloudflare Workers AI. The opt-in cloud profile sends document text and queries to Workers AI, stores the originals in a private Supabase bucket and uses PostgreSQL with pgvector. Use only synthetic documents. The public Pages example above remains independent of these services.
+[Deploy the full app](CLOUD.md) with Vercel, Render, Supabase and Cloudflare Workers AI. The cloud profile uses a private Supabase bucket and PostgreSQL with pgvector. The [static example](docs/) uses precomputed results and runs independently of these services.
 
 ## Run locally
 
