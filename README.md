@@ -2,13 +2,13 @@
 
 A tool for comparing vendor contracts with internal policies. It shows the clauses behind each finding so a reviewer can check the wording before recording a decision.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ari-00.github.io/aegis-ai/)
+[![Live App](https://img.shields.io/badge/Live%20App-Visit%20Website-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://aegis-ai-ruby.vercel.app/)
 
 [Run locally](#run-locally) · [Cloud setup](CLOUD.md) · [Local setup](DEPLOYMENT.md) · [Test evidence](#verification)
 
 **Example.** The internal policy requires a backup every 24 hours. Northstar allows 48 hours between backups. Meridian specifies 24 hours. AegisAI flags Northstar and links each interval to its source section.
 
-The browser demo contains 190 precomputed comparisons from one fictional policy and 19 vendor documents. Choose **Backup recovery** and switch between Northstar and Meridian. For a missing clause, try **Subcontractor terms** with Northstar.
+The separate static example in [docs](docs/) contains 190 precomputed comparisons from one fictional policy and 19 vendor documents. Choose **Backup recovery** and switch between Northstar and Meridian. For a missing clause, try **Subcontractor terms** with Northstar.
 
 ![AegisAI comparison of the internal policy and Northstar backup clause](benchmarks/preview.png)
 
