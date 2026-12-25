@@ -94,9 +94,12 @@ export default function App() {
     </QueryClientProvider>
   );
 }
+class TemporaryStateError extends Error {}
+
 async function api(path: string, data?: any) {
   const form = data instanceof FormData;
   const r = await fetch("/api/" + path, {
+    signal: path === "state" ? AbortSignal.timeout(45000) : undefined,
     method: data ? "POST" : "GET",
     headers: {
       "X-Aegis": "1",
@@ -105,6 +108,9 @@ async function api(path: string, data?: any) {
     body: data ? (form ? data : JSON.stringify(data)) : undefined,
   });
   if (r.status === 401 && path === "state") return null;
+  if (path === "state" && [502, 503, 504].includes(r.status)) {
+    throw new TemporaryStateError("Workspace temporarily unavailable");
+  }
   if (!r.ok) {
     const msg = (await r.json().catch(() => ({}))).detail;
     throw Error(
@@ -208,7 +214,11 @@ function Dashboard() {
       }
       return d;
     },
-    retry: false,
+    // Retry only the read-only session check, never account or demo creation.
+    retry: (attempt, err) =>
+      attempt < 2 && (err instanceof TemporaryStateError ||
+        err instanceof TypeError || err.name === "TimeoutError"),
+    retryDelay: (attempt) => 1500 * (attempt + 1),
     refetchOnWindowFocus: false,
   });
   const jobsQuery=useQuery({

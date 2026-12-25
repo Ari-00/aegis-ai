@@ -51,3 +51,16 @@ test("shows empty real workspace and opens upload dialog", async () => {
   window.history.forward();
   await waitFor(() => expect(docs.getAttribute("aria-current")).toBe("page"));
 });
+
+test("a temporary gateway failure recovers to signed-out without replaying a login", async () => {
+  localStorage.setItem("visited", "1");
+  const request = vi.fn()
+    .mockResolvedValueOnce({ status: 502 })
+    .mockResolvedValueOnce({ status: 401 });
+  vi.stubGlobal("fetch", request);
+  render(<App />);
+  expect(await screen.findByText("Explore a private demo", {}, { timeout: 4000 })).toBeTruthy();
+  expect(request.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
+    ["/api/state", "GET"], ["/api/state", "GET"],
+  ]);
+});
